@@ -1,0 +1,60 @@
+<mujoco model="cartpole">
+    <option timestep="0.01" gravity="0 0 -9.81"/>
+
+    <!-- Add a light so scene isn't dark -->
+    <worldbody>
+        <light pos="0 0 3" dir="0 0 -1" diffuse="1 1 1"/>
+
+        <!-- Track platform (visible, NO collision) near cart height -->
+        <geom name="platform" type="plane"
+              pos="0 0 1.00"
+              size="5 5 0.1"
+              rgba="0.85 0.85 0.85 1"
+              contype="0" conaffinity="0"/>
+
+        <!-- Rails (visible, thicker, NO collision) -->
+        <geom name="rail_left" type="box"
+              pos="0  0.18 1.02"
+              size="5 0.02 0.02"
+              rgba="0.1 0.1 0.1 1"
+              contype="0" conaffinity="0"/>
+
+        <geom name="rail_right" type="box"
+              pos="0 -0.18 1.02"
+              size="5 0.02 0.02"
+              rgba="0.1 0.1 0.1 1"
+              contype="0" conaffinity="0"/>
+
+        <!-- Cart (raised) -->
+        <body name="cart" pos="0 0 1.10">
+            <joint name="slide" type="slide"
+                   axis="1 0 0"
+                   damping="0.1"
+                   limited="true"
+                   range="-4 4"/>
+
+            <geom type="box"
+                  size="0.15 0.08 0.05"
+                  mass="1"
+                  rgba="0.2 0.4 0.8 1"/>
+
+            <!-- Pole -->
+            <body name="pole" pos="0 0 0.05">
+                <joint name="hinge"
+                       type="hinge"
+                       axis="0 1 0"
+                       damping="0.01"/>
+
+                <geom type="capsule"
+                      fromto="0 0 0 0 0 0.7"
+                      size="0.03"
+                      mass="0.2"
+                      rgba="0.8 0.2 0.2 1"/>
+            </body>
+        </body>
+    </worldbody>
+
+    <actuator>
+        <motor joint="slide" ctrlrange="-20 20"/>
+    </actuator>
+</mujoco>
