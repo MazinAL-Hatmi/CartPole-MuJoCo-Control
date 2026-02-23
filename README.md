@@ -21,7 +21,7 @@ Stabilize the inverted pendulum in the upright position and compare controller p
 
 ## 🛠 Technologies Used
 - Python 3.11
-- MuJoCo 3.x
+- MuJoCo 3.5.0
 - NumPy
 - SciPy (Discrete LQR / Riccati equation)
 - Matplotlib (plots)
