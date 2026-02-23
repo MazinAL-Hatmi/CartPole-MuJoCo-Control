@@ -183,4 +183,3 @@ Extend to 2-link inverted pendulum
 Student: Mazin Mohamed Hamdan Al-Hatmi
 Course: Robot Programming – Fall 2025
 University: ITMO
-ISU-ID: 508940
